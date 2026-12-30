@@ -2519,3 +2519,6 @@
 .rcard footer { font-weight: 600; }
 @media (max-width: 900px) { .cards--four, .cards { grid-template-columns: 1fr 1fr; } .tour__grid, .plan { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .cards, .cards--four { grid-template-columns: 1fr; } }
+
+/* Sturdier heading strokes: stops Bodoni hairlines looking broken */
+body { font-optical-sizing: none; }
