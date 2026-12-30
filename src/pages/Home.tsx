@@ -9,9 +9,28 @@ import { useSeo } from '../lib/seo'
 import { menuItems } from '../data/menu'
 import { events } from '../data/events'
 import { site, waLink } from '../data/site'
-import { galleryItems } from '../data/gallery'
 
 const slides = [15, 2, 16, 12].map((n) => `/media/br-${n}.jpg`)
+
+const offers = [
+  { img: '/media/br-2.jpg', title: 'Coffee', text: 'Start the day at a quiet table.' },
+  { img: '/media/br-3.jpg', title: 'Cocktails', text: 'Mixed to order under the blossom.' },
+  { img: '/media/br-26.jpg', title: 'Ice cream', text: 'Scoops, fruit and a sweet finish.' },
+  { img: '/media/br-13.jpg', title: 'Books', text: 'Pull one off the shelf and stay a while.' },
+  { img: '/media/br-24.jpg', title: 'Games', text: 'Bring your people and play a round.' },
+  { img: '/media/br-25.jpg', title: 'Music', text: 'Sound that carries the evening.' },
+]
+
+const corners = [
+  { img: '/media/br-17.jpg', title: 'The pink tree', text: 'The heart of the room.' },
+  { img: '/media/br-14.jpg', title: 'The sign', text: 'Your photo spot.' },
+  { img: '/media/br-19.jpg', title: 'The stairway', text: 'Lit all the way up.' },
+  { img: '/media/br-18.jpg', title: 'Garden niche', text: 'A touch of green.' },
+  { img: '/media/br-1.jpg', title: 'Green ceiling', text: 'Leaves and blooms overhead.' },
+  { img: '/media/br-22.jpg', title: 'The back bar', text: 'Every bottle in its place.' },
+  { img: '/media/br-20.jpg', title: 'Window display', text: 'Little details worth a look.' },
+  { img: '/media/br-21.jpg', title: 'Fruit cup', text: 'Fresh and bright.' },
+]
 
 export default function Home() {
   useSeo({
@@ -27,9 +46,11 @@ export default function Home() {
     const t = window.setInterval(() => setSlide((n) => (n + 1) % slides.length), 5000)
     return () => window.clearInterval(t)
   }, [])
-  const signature = menuItems.filter((m) => m.category === 'Cocktails').slice(0, 3)
+  const signature = menuItems.filter((m) => m.category === 'Cocktails' || m.category === 'Shots')
   const upcoming = events.slice(0, 3)
-  const shots = galleryItems.filter((g) => g.type === 'image').slice(0, 4)
+  const [date, setDate] = useState('')
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Nairobi' })
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   return (
     <>
@@ -120,6 +141,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section section--dark tour">
+        <div className="wrap tour__grid">
+          <Reveal>
+            <h2 className="display display--light">
+              Step <em>inside</em>
+            </h2>
+            <p className="lede">Take a short walk through Black Rabbit before you visit.</p>
+          </Reveal>
+          <Reveal delay={120}>
+            <video className="tour__video" src="/media/tour.mp4" poster="/media/tour-poster.jpg"
+              autoPlay={!still} controls muted loop playsInline preload="auto" aria-label="Walk through the lounge" />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--cream">
+        <div className="wrap">
+          <Reveal className="sec-head sec-head--tight">
+            <h2 className="display">
+              One place, <em>six moods</em>
+            </h2>
+          </Reveal>
+          <div className="cards">
+            {offers.map((c, i) => (
+              <Reveal key={c.title} delay={(i % 3) * 80}>
+                <figure className="card">
+                  <img src={c.img} alt={`${c.title} at Black Rabbit`} loading="lazy" />
+                  <figcaption>
+                    <h3>{c.title}</h3>
+                    <p>{c.text}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--dark sig">
         <div className="wrap">
           <Reveal className="sec-head">
@@ -127,7 +186,7 @@ export default function Home() {
               The signature <em>pour</em>
             </h2>
             <p>
-              Three favourites that set the tone. Ask the bar for the full list, or build your
+              Cocktails and shot rounds, poured to order. Ask the bar for the full list, or build your
               order online.
             </p>
             <Link to="/drinks" className="link-arrow link-arrow--light">
@@ -135,9 +194,9 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <div className="sig__grid">
+          <div className="cards">
             {signature.map((item, i) => (
-              <Reveal key={item.id} delay={i * 110} className={`sig__cell sig__cell--${i + 1}`}>
+              <Reveal key={item.id} delay={(i % 3) * 80} >
                 <MenuCard item={item} tall />
               </Reveal>
             ))}
@@ -149,7 +208,7 @@ export default function Home() {
         <div className="wrap about-peek__grid">
           <Reveal className="about-peek__media">
             <div className="arch">
-              <SmartImage src="/media/br-2.jpg" alt="Seating area in the lounge" ratio="4 / 5" />
+              <SmartImage src="/media/br-16.jpg" alt="Seating area in the lounge" ratio="4 / 5" />
             </div>
             <p className="about-peek__cap">The booth · Basic Mall</p>
           </Reveal>
@@ -223,26 +282,57 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section gallery-peek">
+      <section className="section section--cream">
         <div className="wrap">
           <Reveal className="sec-head sec-head--tight">
             <h2 className="display">
-              Inside the <em>lounge</em>
+              Around the <em>lounge</em>
             </h2>
             <Link to="/gallery" className="link-arrow">
               Full gallery <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
-          <div className="peek-grid">
-            {shots.map((g, i) => (
-              <Reveal key={g.id} delay={i * 90} className={`peek-grid__cell peek-grid__cell--${i + 1}`}>
-                <Link to="/gallery" aria-label={`View gallery: ${g.caption}`}>
-                  <SmartImage src={g.src} alt={g.alt} ratio={i === 0 ? '4 / 5' : '1 / 1'} />
-                  <span className="peek-grid__cap">{g.caption}</span>
-                </Link>
+          <div className="cards cards--four">
+            {corners.map((c, i) => (
+              <Reveal key={c.title} delay={(i % 4) * 70}>
+                <figure className="card">
+                  <img src={c.img} alt={c.title} loading="lazy" />
+                  <figcaption>
+                    <h3>{c.title}</h3>
+                    <p>{c.text}</p>
+                  </figcaption>
+                </figure>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section section--plum">
+        <div className="wrap plan">
+          <Reveal className="plan__box">
+            <h2>Reserve a day</h2>
+            <p>Pick your date and we confirm it on WhatsApp.</p>
+            <label htmlFor="home-date">Date</label>
+            <input id="home-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />
+            <Link to={`/reservations${date ? `?date=${date}` : ''}`} className="btn btn--champ">
+              Reserve this day
+            </Link>
+          </Reveal>
+          <Reveal delay={120} className="plan__box">
+            <h2>Plan an occasion</h2>
+            <p>Tell us what you are celebrating.</p>
+            <div className="plan__chips">
+              {['Birthday', 'Date night', 'Celebration'].map((o) => (
+                <Link key={o} className="btn btn--ghost btn--sm" to={`/reservations?occasion=${encodeURIComponent(o)}`}>
+                  {o}
+                </Link>
+              ))}
+            </div>
+            <Link to="/reservations#private" className="btn btn--champ">
+              Plan a private event
+            </Link>
+          </Reveal>
         </div>
       </section>
 

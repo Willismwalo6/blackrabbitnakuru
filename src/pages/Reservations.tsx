@@ -80,12 +80,12 @@ export default function Reservations() {
   const preselect = events.find((e) => e.id === params.get('event'))
 
   const [form, setForm] = useState({
-    date: preselect?.iso ?? '',
+    date: preselect?.iso ?? params.get('date') ?? '',
     time: '8:00 PM',
     guests: '2',
     name: '',
     phone: '',
-    occasion: preselect ? 'Celebration' : 'Date night',
+    occasion: preselect ? 'Celebration' : (params.get('occasion') ?? 'Date night'),
     notes: preselect ? `${preselect.title} — ${preselect.date}` : '',
   })
   const [errors, setErrors] = useState<Record<string, string>>({})

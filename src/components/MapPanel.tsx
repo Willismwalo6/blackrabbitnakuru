@@ -7,7 +7,7 @@ export default function MapPanel({ compact = false }: { compact?: boolean }) {
         <iframe
           title={`Map showing ${site.name} at ${site.address}`}
           src={mapsEmbedUrl}
-          loading="lazy"
+          loading="eager"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
         />

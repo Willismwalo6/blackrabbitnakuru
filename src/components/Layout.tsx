@@ -8,7 +8,7 @@ import { CartProvider } from '../lib/cart'
 import { menuItems } from '../data/menu'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const [entered, setEntered] = useState(false)
 
   useEffect(() => {
@@ -17,6 +17,12 @@ export default function Layout() {
     const id = window.requestAnimationFrame(() => setEntered(true))
     return () => window.cancelAnimationFrame(id)
   }, [pathname])
+
+  useEffect(() => {
+    if (!hash) return
+    const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 100)
+    return () => window.clearTimeout(t)
+  }, [pathname, hash])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
